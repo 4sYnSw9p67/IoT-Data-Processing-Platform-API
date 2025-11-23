@@ -1,1 +1,1 @@
-# IoT-Data-Processing-Platform-API
+# IoT Data Processing Platform API
