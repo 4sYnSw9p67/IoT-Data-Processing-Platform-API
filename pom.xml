@@ -132,6 +132,8 @@
                                     <excludes>
                                         <exclude>iot.platform.api.WeatherApiApplication</exclude>
                                         <exclude>iot.platform.api.config.*</exclude>
+                                        <exclude>iot.platform.api.scheduling.*</exclude>
+                                        <exclude>iot.platform.api.forecast.client.*</exclude>
                                     </excludes>
                                 </rule>
                             </rules>
@@ -142,6 +144,8 @@
                     <excludes>
                         <exclude>iot/platform/api/WeatherApiApplication.class</exclude>
                         <exclude>iot/platform/api/config/**</exclude>
+                        <exclude>iot/platform/api/scheduling/**</exclude>
+                        <exclude>iot/platform/api/forecast/client/**</exclude>
                     </excludes>
                 </configuration>
             </plugin>
