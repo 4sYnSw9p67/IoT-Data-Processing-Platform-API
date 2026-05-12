@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: iot-data-processing-platform-api
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  messages:
+    basename: i18n/messages
+    encoding: UTF-8
+    fallback-to-system-locale: false
+
+server:
+  port: 8081
+  error:
+    include-message: never
+    include-binding-errors: never
+
+logging:
+  level:
+    iot.platform.api: INFO
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  weather:
+    base-url: https://api.open-meteo.com/v1/forecast
+    connect-timeout-ms: 5000
+    read-timeout-ms: 5000
+  scheduling:
+    forecast-refresh-cron: "0 0 */6 * * *"
+    snapshot-purge-fixed-rate-ms: 3600000
+    snapshot-retention-days: 30
