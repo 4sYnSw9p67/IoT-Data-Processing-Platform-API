@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:iot-forecast-test;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  weather:
+    base-url: http://localhost:0/forecast
+    connect-timeout-ms: 1000
+    read-timeout-ms: 1000
+  scheduling:
+    forecast-refresh-cron: "0 0 0 1 1 *"
+    snapshot-purge-fixed-rate-ms: 86400000
+    snapshot-retention-days: 30
